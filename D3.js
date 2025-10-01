@@ -181,7 +181,7 @@ console.log(eyeColor);
 */
 
 let crewMass = 0;
-let = i = 0;
+let i = 0;
 
 while (i < starWarChar.length) {
   crewMass += starWarChar[i].mass;
@@ -234,13 +234,31 @@ console.log(starWarChar[2].gender);
   Una volta fatto crea un console.log per controllare la proprietà length di "charactersNames" prima e dopo l'operazione.
 */
 
-
-
-
-
-
-
+for (let i = 0; i < femChar.length; i++) {
+  //le cose che facciamo qui dentro verranno eseguite due volte, la prima per la prima female e la seconda per la seconda female
+  //per ogni femmina dobbiamo Scorrere tutto l'arrey charname
+  for (let k = 0; k < charNames.length; k++) {
+    //per ogni femmina dobbiamo scorrere tutto l'array charname
+    //e cerchiamo il suo match nell'array dei nome
+    if (femChar[i].name === charNames[k]) {
+      //se entriamo qui dentro abbiamo trovato il riferimento del nme
+      //femminile nell'array dei nomi
+      charNames.splice(k, 1);
+    }
+  }
+}
+console.log(charNames);
 
 /* --EXTRA-- ESERCIZIO 10
   Crea una funzionalità che selezioni un elemento casuale dall'array "starWarsCharacters" e ne stampi in console le proprietà in modo discorsivo (a tuo piacimento).
 */
+
+//come si estrae un elemento casuale da un array?
+//bisogna trovare il modo di estrarre casualmente un indice valido!
+// 0 - 9
+
+let randomIndex = Math.floor(Math.random() * 10); // numero da 0 a 9
+
+let randomChar = starWarChar[randomIndex];
+
+console.log(randomChar);
